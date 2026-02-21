@@ -21,23 +21,30 @@ def test_add_negative_and_positive_numbers_() -> None:
 
 
 BASE_URL = "https://petstore.swagger.rv-school.ru/api/v3"
-def test_createStoreOrder():
-    Request_Body = {
-          "id": 10,
-          "petId": 198772,
-          "quantity": 7,
-          "shipDate": "2026-02-21T14:18:35.723Z",
-          "status": "approved",
-          "complete": True
+
+def test_create_store_order():
+    request_body = {
+        "id": 10,
+        "petId": 198772,
+        "quantity": 7,
+        "shipDate": "2026-02-20T00:01:37.719Z",
+        "status": "approved",
+        "complete": True
     }
-    response = requests.post(f"{BASE_URL}/store/order", json=Request_Body)
-    response_JSON = response.json()
-    assert response.status_code == 200, f"Неверный статус код"
-    assert response_JSON.get("id") == Request_Body["id"], f"Неверный id"
-    assert response_JSON.get("petId") == Request_Body["petId"], f"Неверный petId"
-    assert response_JSON.get("quantity") == Request_Body["quantity"], f"Неверный quantity"
-    assert response_JSON.get("status") == Request_Body["status"], f"Неверный status"
-    assert response_JSON.get("complete") == Request_Body["complete"], f"complete"
+
+    response = requests.post(
+        url=f"{BASE_URL}/store/order",
+        json=request_body
+    )
+
+    response_json = response.json()
+
+    assert response.status_code == 200
+    assert response_json["id"] == 10
+    assert response_json["petId"] == 198772
+    assert response_json["quantity"] == 7
+    assert response_json["status"] == "approved"
+    assert response_json["complete"] is True
 
 def test_createNewPet():
     Request_Body = {
@@ -48,6 +55,6 @@ def test_createNewPet():
     response = requests.post(f"{BASE_URL}/pet", json=Request_Body)
     response_JSON = response.json()
     assert response.status_code == 200, f"Неверный статус код"
-    assert response_JSON.get("id") == Request_Body["id"], f"Неверный id"
-    assert response_JSON.get("name") == Request_Body["name"], f"Неверный name"
-    assert response_JSON.get("status") == Request_Body["status"], f"Неверный status"
+    assert response_JSON["id"] == 1, f"Неверный id"
+    assert response_JSON["name"] == "Buddy", f"Неверный name"
+    assert response_JSON["status"] == "available", f"Неверный status"
